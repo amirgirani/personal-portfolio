@@ -31,3 +31,14 @@ Thumbs.db
 # Build
 build/
 coverage/
+# Python Virtual Environment
+venv/
+.venv/
+
+# Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Environment
+.env
