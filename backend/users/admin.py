@@ -6,79 +6,74 @@ from .models import User
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    model = User
-
     ordering = ("-created_at",)
 
     list_display = (
-        "id",
         "email",
-        "phone",
         "first_name",
         "last_name",
-        "role",
-        "is_active",
+        "phone",
         "is_staff",
+        "is_active",
         "created_at",
     )
 
     list_filter = (
-        "role",
-        "is_active",
+        
         "is_staff",
         "is_superuser",
-        "created_at",
+        "is_active",
     )
 
     search_fields = (
         "email",
-        "phone",
         "first_name",
         "last_name",
+        "phone",
     )
 
     readonly_fields = (
         "created_at",
         "updated_at",
-        "last_login",
     )
 
     fieldsets = (
-        ("Account", {
-            "fields": (
-                "email",
-                "password",
-            ),
-        }),
-
-        ("Personal Information", {
-            "fields": (
-                "first_name",
-                "last_name",
-                "phone",
-                "avatar",
-                "bio",
-            ),
-        }),
-
-        ("Permissions", {
-            "fields": (
-                "role",
-                "is_active",
-                "is_staff",
-                "is_superuser",
-                "groups",
-                "user_permissions",
-            ),
-        }),
-
-        ("Important Dates", {
-            "fields": (
-                "last_login",
-                "created_at",
-                "updated_at",
-            ),
-        }),
+        (
+            "Personal Information",
+            {
+                "fields": (
+                    "email",
+                    "password",
+                    "first_name",
+                    "last_name",
+                    "phone",
+                    "avatar",
+                    "bio",
+                )
+            },
+        ),
+        (
+            "Permissions",
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions",
+                )
+            },
+        ),
+        (
+            "Important Dates",
+            {
+                "fields": (
+                    "last_login",
+                    "created_at",
+                    "updated_at",
+                )
+            },
+        ),
     )
 
     add_fieldsets = (
@@ -92,9 +87,21 @@ class CustomUserAdmin(UserAdmin):
                     "last_name",
                     "password1",
                     "password2",
-                    "is_staff",
-                    "is_superuser",
                 ),
             },
         ),
     )
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+
+        if obj and obj.is_superuser:
+            readonly.extend(
+                [
+                    "role",
+                    "is_staff",
+                    "is_superuser",
+                ]
+            )
+
+        return readonly

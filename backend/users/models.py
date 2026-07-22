@@ -6,7 +6,14 @@ from common.models import TimeStampedModel
 
 
 class UserManager(BaseUserManager):
-    def create_user(self, email, first_name, last_name, password=None, **extra_fields):
+    def create_user(
+        self,
+        email,
+        first_name,
+        last_name,
+        password=None,
+        **extra_fields,
+    ):
         if not email:
             raise ValueError("Email is required.")
 
@@ -24,15 +31,23 @@ class UserManager(BaseUserManager):
 
         return user
 
-    def create_superuser(self, email, first_name, last_name, password, **extra_fields):
+    def create_superuser(
+        self,
+        email,
+        first_name,
+        last_name,
+        password,
+        **extra_fields,
+    ):
+        extra_fields.setdefault("role", User.Role.CLIENT)
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
 
-        if extra_fields.get("is_staff") is not True:
+        if not extra_fields.get("is_staff"):
             raise ValueError("Superuser must have is_staff=True.")
 
-        if extra_fields.get("is_superuser") is not True:
+        if not extra_fields.get("is_superuser"):
             raise ValueError("Superuser must have is_superuser=True.")
 
         return self.create_user(
@@ -45,9 +60,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin, TimeStampedModel):
-    class Role(models.TextChoices):
-        ADMIN = "admin", "Admin"
-        CLIENT = "client", "Client"
+    
 
     email = models.EmailField(
         unique=True,
@@ -84,16 +97,13 @@ class User(AbstractBaseUser, PermissionsMixin, TimeStampedModel):
         verbose_name="Biography",
     )
 
-    role = models.CharField(
-        max_length=20,
-        choices=Role.choices,
-        default=Role.CLIENT,
-        verbose_name="Role",
+    is_active = models.BooleanField(
+        default=True,
     )
 
-    is_active = models.BooleanField(default=True)
-
-    is_staff = models.BooleanField(default=False)
+    is_staff = models.BooleanField(
+        default=False,
+    )
 
     objects = UserManager()
 

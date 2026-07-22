@@ -31,6 +31,8 @@ urlpatterns = [
     ),
 
     path("api/v1/", include("users.urls")),
+    path("api/v1/projects/",include("projects.urls")),
+    path("api/v1/services/", include("services.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(
