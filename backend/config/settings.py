@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'blog.apps.BlogConfig',
     'common.apps.CommonConfig',
     'contact.apps.ContactConfig',
-    'dashboard.apps.DashboardConfig',
     'projects.apps.ProjectsConfig',
     'services.apps.ServicesConfig',
     'users.apps.UsersConfig'
