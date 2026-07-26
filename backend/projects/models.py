@@ -25,6 +25,7 @@ class Project(TimeStampedModel):
         COMPLETED = "completes","COMPLETED"
         IN_PROGRESS = "in_progress","IN PROGRESS"
     title = models.CharField(max_length=200)
+    title_slug = models.CharField(max_length=250,unique=True)
     slug = models.SlugField(blank=True,unique=True)
     short_description = models.CharField(max_length=250)
     description = models.TextField()

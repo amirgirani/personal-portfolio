@@ -51,11 +51,11 @@ class ProfileSerializer(serializers.ModelSerializer):
             "last_name",
             "avatar",
             "bio",
-            "role",
+   
         )
 
         read_only_fields = (
             "id",
             "email",
-            "role",
+
         )

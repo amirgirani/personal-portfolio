@@ -22,7 +22,7 @@ from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 urlpatterns = [
     path('admin/', admin.site.urls),
-        path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
 
     path(
         "api/docs/",
@@ -33,6 +33,8 @@ urlpatterns = [
     path("api/v1/", include("users.urls")),
     path("api/v1/projects/",include("projects.urls")),
     path("api/v1/services/", include("services.urls")),
+    path("api/v1/blog/", include("blog.urls")),
+    path("api/v1/contact/",include("contact.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(

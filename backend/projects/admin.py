@@ -35,6 +35,7 @@ class ProjectAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "title",
+                    "title_slug",
                     "slug",
                     "short_description",
                     "description",
