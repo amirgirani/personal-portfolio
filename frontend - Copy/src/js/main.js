@@ -1,8 +1,18 @@
 import '../css/style.css';
 import { getProjects, getServices, getService, getProject, submitContact, getBlogPosts } from './api.js';
 import { initCursor } from './cursor.js';
-import { initDecorMotion, initImageGlow, initCounters } from './gsap.js';
+import { initDecorMotion, initImageGlow } from './gsap.js';
 import { initUserMenu } from './user-menu.js';
+import {
+  initRipple,
+  initFormShake,
+  initScrollSpy,
+  initCounters,
+  initFaqArrows,
+  initSocialBounce,
+  initSubmitLoading,
+  initImageZoom,
+} from './micro-interactions.js';
 
 function init() {
   initCursor();
@@ -20,6 +30,14 @@ function init() {
   initSkillsMarquee();
   initUserMenu();
   initMobileNav();
+  // میکرو اینتراکشن‌ها
+  initRipple();
+  initFormShake();
+  initScrollSpy();
+  initFaqArrows();
+  initSocialBounce();
+  initSubmitLoading();
+  initImageZoom();
   const yearEl = document.querySelector('[data-js="year"]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }

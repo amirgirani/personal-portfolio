@@ -1,0 +1,138 @@
+/* ============================================
+   micro-interactions.css — ریزتعامل‌های سراسری
+   ============================================ */
+
+/* --- 1) موج دکمه (Ripple) --- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-neutral-0) 40%, transparent);
+  transform: scale(0);
+  animation: ripple-anim 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* --- 2) لرزش فرم هنگام خطا --- */
+@keyframes form-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+form.is-shaking {
+  animation: form-shake 0.5s var(--ease-standard);
+}
+
+/* --- 3) لینک فعال ناوبری (ScrollSpy) --- */
+.nav__links a.is-active {
+  color: var(--color-action);
+  position: relative;
+}
+
+.nav__links a.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  animation: link-underline 0.3s var(--ease-out);
+}
+
+@keyframes link-underline {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* --- 4) آیکون FAQ چرخش --- */
+.faq__icon {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.faq__icon.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* --- 5) پرش دکمه‌های اجتماعی --- */
+.hero__social a,
+.about__action {
+  transition: transform var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.hero__social a.is-bouncing,
+.about__action.is-bouncing {
+  animation: social-bounce 0.4s var(--ease-out);
+}
+
+@keyframes social-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+  70% { transform: translateY(-3px); }
+}
+
+/* --- 6) دکمه ارسال در حالت loading --- */
+.btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+  position: relative;
+}
+
+.btn.is-loading::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(50% - 8px);
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- 7) زوم تصویر در هاور --- */
+.project-card__media img,
+.blog-card img {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.project-card__media img.is-zoomed,
+.blog-card img.is-zoomed {
+  transform: scale(1.05);
+}
+
+/* --- احترام به کاهش حرکت کاربر --- */
+@media (prefers-reduced-motion: reduce) {
+  .ripple,
+  form.is-shaking,
+  .nav__links a.is-active::after,
+  .hero__social a.is-bouncing,
+  .about__action.is-bouncing,
+  .btn.is-loading::after,
+  .project-card__media img.is-zoomed,
+  .blog-card img.is-zoomed {
+    animation: none !important;
+    transition: none !important;
+  }
+}

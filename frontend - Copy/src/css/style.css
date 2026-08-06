@@ -14,6 +14,7 @@
 @import './components/input.css';
 @import './components/form.css';
 @import './components/card.css';
+@import './components/micro-interactions.css';
 
 /* 4. Sections */
 @import './sections/header.css';
