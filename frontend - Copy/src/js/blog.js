@@ -1,4 +1,4 @@
-import { getBlogPosts } from './api.js';
+import { getBlogPosts, getBlogCategories } from './api.js';
 import { initCursor } from './cursor.js';
 import { initUserMenu } from './user-menu.js';
 import { initRipple } from './micro-interactions.js';
@@ -32,21 +32,107 @@ function init() {
   initUserMenu();
   initMobileNav();
   initRipple();
+  initBlogFilters();
   renderBlogList();
   const yearEl = document.querySelector('[data-js="year"]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+// ---------- جستجو و دسته‌بندی ----------
+let currentCategory = '';
+let searchTerm = '';
+
+async function initBlogFilters() {
+  const catsBox = document.querySelector('[data-js="blog-cats"]');
+  const searchInput = document.querySelector('[data-js="blog-search"]');
+
+  // دسته‌بندی‌ها
+  try {
+    const data = await getBlogCategories();
+    const cats = data.results || data;
+    if (catsBox && cats.length) {
+      cats.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'blog-page__cat';
+        btn.dataset.cat = cat.slug;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = cat.title;
+        btn.addEventListener('click', () => {
+          currentCategory = cat.slug;
+          renderBlogList();
+          setActiveCat(btn);
+        });
+        catsBox.appendChild(btn);
+      });
+    }
+  } catch (err) {
+    console.error('خطا در بارگذاری دسته‌بندی‌ها:', err);
+  }
+
+  // دکمه «همه»
+  const allBtn = catsBox ? catsBox.querySelector('[data-cat=""]') : null;
+  if (allBtn) {
+    allBtn.addEventListener('click', () => {
+      currentCategory = '';
+      renderBlogList();
+      setActiveCat(allBtn);
+    });
+  }
+
+  // جستجو با debounce
+  if (searchInput) {
+    let timer = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        searchTerm = searchInput.value.trim();
+        renderBlogList();
+      }, 400);
+    });
+  }
+}
+
+function setActiveCat(activeBtn) {
+  document.querySelectorAll('.blog-page__cat').forEach((b) => {
+    const isActive = b === activeBtn;
+    b.classList.toggle('is-active', isActive);
+    b.setAttribute('aria-pressed', String(isActive));
+  });
 }
 
 async function renderBlogList() {
   const container = document.querySelector('[data-js="blog-list"]');
   if (!container) return;
 
+  container.innerHTML = '<p class="blog-page__loading">در حال بارگذاری...</p>';
+
   try {
-    const data = await getBlogPosts();
+    const params = {};
+    if (currentCategory) params.category = currentCategory;
+    if (searchTerm) params.search = searchTerm;
+
+    const data = await getBlogPosts(1, params);
     const posts = data.results || data;
 
     if (!posts.length) {
-      container.innerHTML = '<p class="empty-state">هنوز مقاله‌ای منتشر نشده است.</p>';
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>مقاله‌ای یافت نشد${searchTerm ? ` برای «${escapeHtml(searchTerm)}»` : ''}.</p>
+          <button type="button" class="btn btn--ghost btn--sm" data-js="clear-filters">پاک کردن فیلترها</button>
+        </div>`;
+      const clearBtn = container.querySelector('[data-js="clear-filters"]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          currentCategory = '';
+          searchTerm = '';
+          const searchInput = document.querySelector('[data-js="blog-search"]');
+          if (searchInput) searchInput.value = '';
+          const allBtn = document.querySelector('.blog-page__cat[data-cat=""]');
+          if (allBtn) setActiveCat(allBtn);
+          renderBlogList();
+        });
+      }
       return;
     }
 

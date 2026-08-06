@@ -1,11 +1,11 @@
-from django.db.models import QuerySet
+from django.db.models import QuerySet, Count
 from django.utils import timezone
 
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 
-from .models import Post
-from .serializer import PostDetailSerializer,PostlistSerializer
+from .models import Post, Category
+from .serializer import PostDetailSerializer, PostlistSerializer, CategorySerializer
 from drf_spectacular.utils import extend_schema,OpenApiParameter,OpenApiResponse,OpenApiTypes
 @extend_schema(
     tags=["Blog"],
@@ -94,4 +94,28 @@ class PostDetailView(generics.RetrieveAPIView):
                 published_at__lte=timezone.now(),
             )
             .select_related("category")
+        )
+@extend_schema(
+    tags=["Blog"],
+    summary="List blog categories",
+    description="""
+Returns all blog categories with the count of published posts in each.
+""",
+    responses={
+        200: CategorySerializer(many=True),
+    },
+)
+class CategoryListView(generics.ListAPIView):
+    serializer_class = CategorySerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self) -> QuerySet:
+        return (
+            Category.objects
+            .annotate(post_count=Count("posts", filter=__import__("django.db.models", fromlist=["Q"]).Q(
+                posts__status=Post.Status.PUBLISHED,
+                posts__published_at__lte=timezone.now(),
+            )))
+            .filter(post_count__gt=0)
+            .order_by("title")
         )

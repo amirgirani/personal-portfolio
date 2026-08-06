@@ -78,6 +78,24 @@
       <span class="section-eyebrow">بلاگ</span>
       <h1>مقالات و نوشته‌ها</h1>
       <p class="blog-page__sub">راهنماها، تجربه‌ها و یادداشت‌های من درباره طراحی و توسعه وب</p>
+
+      <!-- جستجو -->
+      <div class="blog-page__search">
+        <input type="search" id="blog-search" class="blog-page__search-input"
+          placeholder="جستجو در مقالات..." aria-label="جستجو در مقالات"
+          data-js="blog-search" />
+        <svg class="blog-page__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+
+      <!-- دسته‌بندی‌ها -->
+      <div class="blog-page__cats" data-js="blog-cats" role="group" aria-label="دسته‌بندی مقالات">
+        <button type="button" class="blog-page__cat is-active" data-cat="" aria-pressed="true">همه</button>
+        <!-- بقیه با JS اضافه می‌شوند -->
+      </div>
     </section>
 
     <!-- لیست مقالات -->
@@ -88,38 +106,41 @@
 
   <!-- فوتر -->
   <footer class="site-footer">
-    <div class="footer__top container">
-      <div class="footer__brand">
-        <a href="/" class="nav__logo">امیر گرانی</a>
-        <p>توسعه‌دهنده فرانت‌اند و UI Engineer — ساخت تجربه‌های وب سریع، مینیمال و باکیفیت.</p>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="/" class="nav__logo">امیر گرانی</a>
+          <p class="footer__tagline">توسعه‌دهنده فرانت‌اند و UI Engineer — ساخت تجربه‌های وب سریع، مینیمال و باکیفیت.</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">دسترسی سریع</h4>
+          <ul class="footer__nav">
+            <li><a href="/#services">خدمات</a></li>
+            <li><a href="/#projects">نمونه‌کارها</a></li>
+            <li><a href="/#about">درباره من</a></li>
+            <li><a href="/blog">بلاگ</a></li>
+            <li><a href="/#contact">تماس</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">راه‌های ارتباطی</h4>
+          <ul class="footer__nav">
+            <li><a href="mailto:info@amirgorani.com">info@amirgorani.com</a></li>
+            <li><a href="#" aria-label="گیت‌هاب">GitHub</a></li>
+            <li><a href="#" aria-label="لینکدین">LinkedIn</a></li>
+            <li><a href="#" aria-label="تلگرام">Telegram</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--cta">
+          <h4 class="footer__title">یک پروژه در ذهن دارید؟</h4>
+          <p class="footer__cta-text">بیایید در موردش گفتگو کنیم.</p>
+          <a href="/#contact" class="btn btn--primary btn--sm">شروع گفتگو</a>
+        </div>
       </div>
-      <div class="footer__col">
-        <h4>دسترسی سریع</h4>
-        <ul>
-          <li><a href="/#services">خدمات</a></li>
-          <li><a href="/#projects">نمونه‌کارها</a></li>
-          <li><a href="/#about">درباره من</a></li>
-          <li><a href="/blog">بلاگ</a></li>
-          <li><a href="/#contact">تماس</a></li>
-        </ul>
+      <div class="footer__bottom">
+        <p>© <span data-js="year"></span> امیر گرانی. تمام حقوق محفوظ است.</p>
+        <p class="footer__made-with">طراحی و توسعه با ❤️ توسط امیر گرانی</p>
       </div>
-      <div class="footer__col">
-        <h4>راه‌های ارتباطی</h4>
-        <ul>
-          <li><a href="mailto:info@amirgorani.com">info@amirgorani.com</a></li>
-          <li><a href="https://github.com/amirgirani" target="_blank" rel="noopener">گیت‌هاب</a></li>
-          <li><a href="https://www.linkedin.com/in/amirgirani" target="_blank" rel="noopener">لینکدین</a></li>
-          <li><a href="https://t.me/amirgirani" target="_blank" rel="noopener">تلگرام</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h4>یک پروژه در ذهن دارید؟</h4>
-        <a href="/#contact" class="btn btn--primary btn--sm">شروع گفتگو</a>
-      </div>
-    </div>
-    <div class="footer__bottom container">
-      <p>© <span data-js="year">۲۰۲۶</span> امیر گرانی — تمامی حقوق محفوظ است.</p>
-      <p class="footer__made-with">ساخته‌شده با ❤️ و کد تمیز</p>
     </div>
   </footer>
 </body>

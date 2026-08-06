@@ -252,3 +252,78 @@
     justify-content: center;
   }
 }
+
+/* --- جستجو --- */
+.blog-page__search {
+  position: relative;
+  max-width: 480px;
+  margin: var(--space-6) auto 0;
+}
+
+.blog-page__search-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  padding-inline-start: var(--space-9);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  font-size: var(--fs-base);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.blog-page__search-input:focus {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action) 15%, transparent);
+}
+
+.blog-page__search-icon {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* --- دسته‌بندی‌ها --- */
+.blog-page__cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.blog-page__cat {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.blog-page__cat:hover {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.blog-page__cat.is-active {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-neutral-0);
+}
+
+.blog-page__loading {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-10);
+}

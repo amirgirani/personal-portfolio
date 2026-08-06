@@ -32,8 +32,12 @@ export const getProject = (slug) => apiFetch(`/projects/${slug}/`);
 export const getServices = () => apiFetch('/services/');
 export const getService = (slug) => apiFetch(`/services/${slug}/`);
 
-export const getBlogPosts = (page = 1) => apiFetch(`/blog/?page=${page}`);
+export const getBlogPosts = (page = 1, params = {}) => {
+  const qs = new URLSearchParams({ page: String(page), ...params }).toString();
+  return apiFetch(`/blog/?${qs}`);
+};
 export const getBlogPost = (slug) => apiFetch(`/blog/${slug}/`);
+export const getBlogCategories = () => apiFetch('/blog/categories/');
 
 export const submitContact = (payload) =>
   apiFetch('/contact/create/', {
