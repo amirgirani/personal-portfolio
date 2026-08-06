@@ -1,4 +1,7 @@
-import gsap from 'gsap';
+/**
+ * cursor.js — کرسر سفارشی دو لایه (بدون وابستگی به GSAP)
+ * نقطه داخلی: دقیق و سریع | حلقه بیرونی: نرم و دنبال‌کننده
+ */
 
 export function initCursor() {
   const cursor = document.querySelector('[data-js="cursor"]');
@@ -9,7 +12,7 @@ export function initCursor() {
   const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (prefersReducedMotion || isTouchDevice) return;
 
-  // ساخت ساختار دو لایه: نقطه داخلی + حلقه بیرونی
+  // ساخت ساختار دو لایه
   if (!cursor.querySelector('.cursor__dot')) {
     cursor.innerHTML = '<span class="cursor__dot"></span><span class="cursor__ring"></span>';
   }
@@ -17,44 +20,72 @@ export function initCursor() {
   const dot = cursor.querySelector('.cursor__dot');
   const ring = cursor.querySelector('.cursor__ring');
 
-  // نقطه داخلی — دقیق و سریع
-  gsap.set(dot, { xPercent: -50, yPercent: -50 });
-  const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
-  const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
+  // موقعیت فعلی و هدف — با rAF حلقه نرم
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let dotX = targetX;
+  let dotY = targetY;
+  let ringX = targetX;
+  let ringY = targetY;
 
-  // حلقه بیرونی — نرم و دنبال‌کننده
-  gsap.set(ring, { xPercent: -50, yPercent: -50 });
-  const ringX = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' });
-  const ringY = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
+  // نقطه در ابتدا مخفی — با اولین حرکت موس ظاهر می‌شود
+  let started = false;
 
-  window.addEventListener('mousemove', (e) => {
-    dotX(e.clientX);
-    dotY(e.clientY);
-    ringX(e.clientX);
-    ringY(e.clientY);
-  });
+  const onMove = (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!started) {
+      started = true;
+      cursor.classList.add('cursor--visible');
+      dotX = dotY = ringX = ringY = targetX;
+      dot.style.transform = `translate(${targetX}px, ${targetY}px) translate(-50%, -50%)`;
+      ring.style.transform = `translate(${targetX}px, ${targetY}px) translate(-50%, -50%)`;
+    }
+  };
 
-  // بزرگ‌شدن حلقه روی المان‌های تعاملی
-  const interactive = 'a, button, [data-js="service-details"], input, textarea, .faq__question';
+  // حلقه رندر — با requestAnimationFrame (سبک‌تر از GSAP)
+  let rafId = null;
+  const loop = () => {
+    // نقطه: سریع (lerp 0.5)
+    dotX += (targetX - dotX) * 0.5;
+    dotY += (targetY - dotY) * 0.5;
+    // حلقه: نرم (lerp 0.18)
+    ringX += (targetX - ringX) * 0.18;
+    ringY += (targetY - ringY) * 0.18;
 
-  document.querySelectorAll(interactive).forEach((el) => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('cursor--hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('cursor--hover'));
-  });
+    dot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
 
-  // روی متن انتخاب‌شده حالت خواندن
+    rafId = requestAnimationFrame(loop);
+  };
+
+  window.addEventListener('mousemove', onMove, { passive: true });
+  rafId = requestAnimationFrame(loop);
+
+  // ---- حالت‌ها ----
+  // روی المان‌های تعاملی: حلقه بزرگ و پررنگ
+  const interactiveSelector =
+    'a, button, [data-js="service-details"], [data-js="project-trigger"], input, textarea, select, .faq__question, .blog-page__cat, .post-card';
+
   document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('p, h1, h2, h3, h4, li, span')) {
+    const target = e.target;
+    if (target.closest && target.closest(interactiveSelector)) {
+      cursor.classList.add('cursor--hover');
+    } else if (target.closest && target.closest('p, h1, h2, h3, h4, li, span')) {
       cursor.classList.add('cursor--text');
     }
   });
+
   document.addEventListener('mouseout', (e) => {
-    if (e.target.closest('p, h1, h2, h3, h4, li, span')) {
+    const target = e.target;
+    if (target.closest && target.closest(interactiveSelector)) {
+      cursor.classList.remove('cursor--hover');
+    } else if (target.closest && target.closest('p, h1, h2, h3, h4, li, span')) {
       cursor.classList.remove('cursor--text');
     }
   });
 
   // پنهان هنگام خروج از پنجره
-  document.addEventListener('mouseleave', () => cursor.classList.add('cursor--hidden'));
-  document.addEventListener('mouseenter', () => cursor.classList.remove('cursor--hidden'));
+  document.documentElement.addEventListener('mouseleave', () => cursor.classList.add('cursor--hidden'));
+  document.documentElement.addEventListener('mouseenter', () => cursor.classList.remove('cursor--hidden'));
 }

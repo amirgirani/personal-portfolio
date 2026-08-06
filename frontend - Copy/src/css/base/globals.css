@@ -15,63 +15,83 @@
   width: 0;
   height: 0;
   pointer-events: none;
-  z-index: var(--z-toast);
-  mix-blend-mode: difference; /* روی هر پس‌زمینه‌ای خوانا می‌مونه */
+  z-index: 99999; /* بالاترین لایه — همیشه قابل مشاهده */
   will-change: transform;
+  opacity: 0; /* با اولین حرکت موس ظاهر می‌شود */
+}
+
+.cursor--visible {
+  opacity: 1;
 }
 
 .cursor__dot {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-full);
-  background: var(--color-neutral-0);
+  border-radius: 50%;
+  background: var(--color-action);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-action) 60%, transparent);
   transition: width var(--duration-fast) var(--ease-standard),
               height var(--duration-fast) var(--ease-standard),
-              opacity var(--duration-fast) var(--ease-standard);
+              opacity var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard);
 }
 
 .cursor__ring {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-full);
-  border: 1.5px solid color-mix(in srgb, var(--color-neutral-0) 60%, transparent);
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-action) 50%, transparent);
   transition: width var(--duration-base) var(--ease-standard),
               height var(--duration-base) var(--ease-standard),
               border-color var(--duration-base) var(--ease-standard),
-              opacity var(--duration-base) var(--ease-standard);
+              opacity var(--duration-base) var(--ease-standard),
+              background-color var(--duration-base) var(--ease-standard);
 }
 
-/* روی المان‌های تعاملی: حلقه بزرگ‌تر و پررنگ‌تر */
+/* روی المان‌های تعاملی: حلقه بزرگ، پر و آبی */
 .cursor--hover .cursor__ring {
-  width: 56px;
-  height: 56px;
-  border-color: var(--color-neutral-0);
+  width: 52px;
+  height: 52px;
+  border-color: var(--color-action);
   border-width: 2px;
+  background: color-mix(in srgb, var(--color-action) 8%, transparent);
 }
 
 .cursor--hover .cursor__dot {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
+  background: var(--color-neutral-0);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-action) 90%, transparent);
 }
 
 /* روی متن: حلقه کوچک و نقطه مخفی */
 .cursor--text .cursor__ring {
-  width: 20px;
-  height: 20px;
-  opacity: 0.5;
+  width: 22px;
+  height: 22px;
+  opacity: 0.6;
+  border-color: var(--color-text-muted);
 }
 
 .cursor--text .cursor__dot {
-  opacity: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.4;
 }
 
 /* خروج از پنجره */
 .cursor--hidden {
-  opacity: 0;
+  opacity: 0 !important;
 }
 
+/* روی دیوایس‌های لمسی کرسر سفارشی نمایش داده نمی‌شود */
 @media (hover: none), (pointer: coarse) {
   .cursor { display: none; }
 }
+
+/* روی متن: کرسر پیش‌فرض متن برگردد؟ خیر — کرسر سفارشی باقی می‌ماند */
