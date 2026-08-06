@@ -254,6 +254,22 @@
               box-shadow var(--duration-fast) var(--ease-standard);
 }
 
+/* استایل صریح placeholder — فونت فارسی و رنگ خوانا */
+.blog-page__search-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1; /* فایرفاکس placeholder را کمرنگ می‌کند — این اصلاحش می‌کند */
+  font-family: inherit;
+}
+
+.blog-page__search-input:-ms-input-placeholder {
+  color: var(--color-text-muted);
+}
+
+.blog-page__search-input::-webkit-input-placeholder {
+  color: var(--color-text-muted);
+  font-family: inherit;
+}
+
 .blog-page__search-input:focus {
   outline: none;
   border-color: var(--color-action);

@@ -1,4 +1,4 @@
-from django.db.models import QuerySet, Count
+from django.db.models import QuerySet, Count, Q
 from django.utils import timezone
 
 from rest_framework import generics
@@ -13,7 +13,7 @@ from drf_spectacular.utils import extend_schema,OpenApiParameter,OpenApiResponse
     description="""
 Returns a list of all published blog posts.
 
-Supports searching by title and filtering by category slug.
+Supports searching by title, excerpt, content or category, and filtering by category slug.
 """,
     parameters=[
         OpenApiParameter(
@@ -57,7 +57,12 @@ class PostListView(generics.ListAPIView):
         search = self.request.query_params.get("search")
 
         if search:
-            queryset = queryset.filter(title__icontains=search)
+            queryset = queryset.filter(
+                Q(title__icontains=search)
+                | Q(excerpt__icontains=search)
+                | Q(content__icontains=search)
+                | Q(category__title__icontains=search)
+            )
 
         return queryset
 
