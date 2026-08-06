@@ -1,6 +1,7 @@
 import { loginUser, registerUser } from './api.js';
 import { initCursor } from './cursor.js';
 import { initUserMenu } from './user-menu.js';
+import { initLenis } from './lenis.js';
 
 function init() {
   initCursor();
@@ -8,6 +9,7 @@ function init() {
   initLoginForm();
   initSignupForm();
   initUserMenu();
+  initLenis();
 }
 
 if (document.readyState === 'loading') {

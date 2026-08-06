@@ -3,6 +3,7 @@ import { getProjects, getServices, getService, getProject, submitContact, getBlo
 import { initCursor } from './cursor.js';
 import { initDecorMotion, initImageGlow } from './gsap.js';
 import { initUserMenu } from './user-menu.js';
+import { initLenis } from './lenis.js';
 import {
   initRipple,
   initFormShake,
@@ -20,6 +21,7 @@ import {
 function init() {
   initCursor();
   initDecorMotion();
+  initLenis();
   initContactForm();
   initFaqAccordion();
   initImageGlow();
@@ -458,6 +460,8 @@ function initTimeline() {
     };
 
     window.addEventListener('scroll', updateFill, { passive: true });
+    // هماهنگی با Lenis (اسکرول نرم)
+    window.addEventListener('lenis-scroll', updateFill);
     updateFill();
   }
 }

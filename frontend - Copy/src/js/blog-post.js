@@ -2,6 +2,7 @@ import { getBlogPost } from './api.js';
 import { initCursor } from './cursor.js';
 import { initUserMenu } from './user-menu.js';
 import { initRipple } from './micro-interactions.js';
+import { initLenis } from './lenis.js';
 
 function initMobileNav() {
   const burger = document.querySelector('[data-js="nav-burger"]');
@@ -32,6 +33,7 @@ function init() {
   initUserMenu();
   initMobileNav();
   initRipple();
+  initLenis();
   loadPost();
   const yearEl = document.querySelector('[data-js="year"]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
