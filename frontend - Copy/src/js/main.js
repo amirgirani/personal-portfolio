@@ -277,7 +277,7 @@ async function renderBlogPosts() {
           </div>
           <h3 class="post-card__title">${escapeHtml(post.title)}</h3>
           <p class="post-card__excerpt">${escapeHtml(post.excerpt)}</p>
-          <a href="/blog/${post.slug}/" class="post-card__link">ادامه مطلب <span aria-hidden="true">←</span></a>
+          <a href="/blog/${post.slug}" class="post-card__link">ادامه مطلب <span aria-hidden="true">←</span></a>
         </div>
       </article>
     `).join('');
