@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ---------- SEO ---------- -->
+  <title>مقالات | امیر گرانی — توسعه‌دهنده فرانت‌اند و UI Engineer</title>
+  <meta name="description"
+    content="مقالات امیر گرانی درباره طراحی وب، فرانت‌اند، تجربه کاربری، بهینه‌سازی و تکنولوژی‌های مدرن — راهنماها و تجربه‌های عملی." />
+  <meta name="keywords" content="فرانت‌اند, UI/UX, طراحی وب, توسعه وب, جاوااسکریپت, React, SEO" />
+  <meta name="author" content="امیر گرانی" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://amirgorani.com/blog" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="امیر گرانی" />
+  <meta property="og:title" content="مقالات | امیر گرانی" />
+  <meta property="og:description"
+    content="راهنماها و تجربه‌های عملی در طراحی و توسعه وب — فرانت‌اند، UI/UX و بهینه‌سازی." />
+  <meta property="og:url" content="https://amirgorani.com/blog" />
+  <meta property="og:locale" content="fa_IR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="مقالات | امیر گرانی" />
+  <meta name="twitter:description"
+    content="راهنماها و تجربه‌های عملی در طراحی و توسعه وب." />
+
+  <!-- JSON-LD: Blog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "مقالات امیر گرانی",
+    "url": "https://amirgorani.com/blog",
+    "author": {
+      "@type": "Person",
+      "name": "امیر گرانی",
+      "url": "https://amirgorani.com"
+    },
+    "inLanguage": "fa-IR"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+  <script type="module" src="/src/js/blog.js"></script>
+</head>
+
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="/" class="nav__logo">امیر گرانی</a>
+      <ul class="nav__links">
+        <li><a href="/#services">خدمات</a></li>
+        <li><a href="/#projects">نمونه‌کارها</a></li>
+        <li><a href="/#about">درباره من</a></li>
+        <li><a href="/blog" aria-current="page">بلاگ</a></li>
+        <li><a href="/#contact">تماس</a></li>
+      </ul>
+      <div class="nav__auth" data-js="nav-auth">
+        <a href="/login" class="btn btn--ghost btn--sm">ورود</a>
+        <a href="/signup" class="btn btn--primary btn--sm">ثبت‌نام</a>
+      </div>
+      <button class="nav__burger" type="button" aria-label="منو" aria-expanded="false" data-js="nav-burger">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- هدر صفحه بلاگ -->
+    <section class="blog-page__head container">
+      <span class="section-eyebrow">بلاگ</span>
+      <h1>مقالات و نوشته‌ها</h1>
+      <p class="blog-page__sub">راهنماها، تجربه‌ها و یادداشت‌های من درباره طراحی و توسعه وب</p>
+    </section>
+
+    <!-- لیست مقالات -->
+    <section class="blog-page__list container" id="blog-list" data-js="blog-list">
+      <!-- کارت‌ها با JS رندر می‌شوند -->
+    </section>
+  </main>
+
+  <!-- فوتر -->
+  <footer class="site-footer">
+    <div class="footer__top container">
+      <div class="footer__brand">
+        <a href="/" class="nav__logo">امیر گرانی</a>
+        <p>توسعه‌دهنده فرانت‌اند و UI Engineer — ساخت تجربه‌های وب سریع، مینیمال و باکیفیت.</p>
+      </div>
+      <div class="footer__col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="/#services">خدمات</a></li>
+          <li><a href="/#projects">نمونه‌کارها</a></li>
+          <li><a href="/#about">درباره من</a></li>
+          <li><a href="/blog">بلاگ</a></li>
+          <li><a href="/#contact">تماس</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>راه‌های ارتباطی</h4>
+        <ul>
+          <li><a href="mailto:info@amirgorani.com">info@amirgorani.com</a></li>
+          <li><a href="https://github.com/amirgirani" target="_blank" rel="noopener">گیت‌هاب</a></li>
+          <li><a href="https://www.linkedin.com/in/amirgirani" target="_blank" rel="noopener">لینکدین</a></li>
+          <li><a href="https://t.me/amirgirani" target="_blank" rel="noopener">تلگرام</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>یک پروژه در ذهن دارید؟</h4>
+        <a href="/#contact" class="btn btn--primary btn--sm">شروع گفتگو</a>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>© <span data-js="year">۲۰۲۶</span> امیر گرانی — تمامی حقوق محفوظ است.</p>
+      <p class="footer__made-with">ساخته‌شده با ❤️ و کد تمیز</p>
+    </div>
+  </footer>
+</body>
+
+</html>
