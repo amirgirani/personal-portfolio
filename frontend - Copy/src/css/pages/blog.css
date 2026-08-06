@@ -211,16 +211,6 @@
   margin-bottom: var(--space-5);
 }
 
-.post-page__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-10);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-
 .post-page__loading {
   text-align: center;
   color: var(--color-text-muted);
@@ -240,16 +230,6 @@
 
   .blog-page__grid {
     grid-template-columns: 1fr;
-  }
-
-  .post-page__footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .post-page__footer .btn {
-    width: 100%;
-    justify-content: center;
   }
 }
 
@@ -406,16 +386,20 @@
   background: var(--color-surface);
 }
 
-/* --- فوتر مقاله: اشتراک‌گذاری + اکشن‌ها --- */
+/* --- فوتر مقاله: اشتراک‌گذاری + CTA --- */
 .post-page__footer {
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ردیف بالا: اشتراک‌گذاری + بازگشت */
+.post-page__footer-top {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-4);
-  margin-top: var(--space-10);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-6);
 }
 
 .post-page__share {
@@ -431,14 +415,15 @@
 }
 
 .post-page__share-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   border: 1px solid var(--color-border);
   color: var(--color-text-secondary);
+  background: var(--color-bg);
   transition: all var(--duration-fast) var(--ease-standard);
 }
 
@@ -447,27 +432,47 @@
   border-color: var(--color-action);
   color: var(--color-neutral-0);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
-.post-page__footer-actions {
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
+/* CTA پایین */
+.post-page__cta {
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.post-page__cta-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+
+.post-page__cta-text {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  max-width: 480px;
+  margin-inline: auto;
+  margin-bottom: var(--space-5);
 }
 
 /* --- ریسپانسیو فوتر مقاله --- */
 @media (max-width: 560px) {
-  .post-page__footer {
+  .post-page__footer-top {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    text-align: center;
   }
 
-  .post-page__footer-actions {
-    width: 100%;
-  }
-
-  .post-page__footer-actions .btn {
-    flex: 1;
+  .post-page__share {
     justify-content: center;
+  }
+
+  .post-page__cta {
+    padding: var(--space-6) var(--space-4);
   }
 }

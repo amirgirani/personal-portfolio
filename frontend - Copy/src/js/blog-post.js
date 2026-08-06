@@ -94,20 +94,24 @@ async function loadPost() {
       </div>
 
       <footer class="post-page__footer">
-        <div class="post-page__share">
-          <span class="post-page__share-label">اشتراک‌گذاری:</span>
-          <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در توییتر">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در لینکدین">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در تلگرام">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5l-3 15.5c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L17.5 7c.4-.3-.1-.5-.6-.2L7.2 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4L20 3.1c.8-.3 1.5.2 1.5.9z"/></svg>
-          </a>
+        <div class="post-page__footer-top">
+          <div class="post-page__share">
+            <span class="post-page__share-label">اشتراک‌گذاری این مقاله:</span>
+            <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در توییتر">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در لینکدین">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener" class="post-page__share-btn" aria-label="اشتراک در تلگرام">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5l-3 15.5c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L17.5 7c.4-.3-.1-.5-.6-.2L7.2 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4L20 3.1c.8-.3 1.5.2 1.5.9z"/></svg>
+            </a>
+          </div>
+          <a href="/blog" class="btn btn--ghost btn--sm">← بازگشت به مقالات</a>
         </div>
-        <div class="post-page__footer-actions">
-          <a href="/blog" class="btn btn--ghost">← بازگشت به مقالات</a>
+        <div class="post-page__cta">
+          <h3 class="post-page__cta-title">از این مقاله خوشت آمد؟</h3>
+          <p class="post-page__cta-text">بیایید در مورد پروژه‌ات گفتگو کنیم — من همیشه برای ایده‌های جدید آماده‌ام.</p>
           <a href="/#contact" class="btn btn--primary">شروع گفتگو</a>
         </div>
       </footer>
