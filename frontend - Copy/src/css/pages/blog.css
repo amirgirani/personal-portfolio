@@ -360,15 +360,6 @@
   color: var(--color-text-primary);
 }
 
-.post-page__content p:first-child::first-letter {
-  font-size: 3.2em;
-  font-weight: var(--fw-bold);
-  color: var(--color-action);
-  float: inline-start;
-  line-height: 1;
-  padding-inline-end: var(--space-2);
-}
-
 /* --- برچسب‌ها --- */
 .post-page__tags {
   display: flex;
