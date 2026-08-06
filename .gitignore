@@ -18,27 +18,15 @@ staticfiles/
 
 # Logs
 *.log
-logs/
 
-# IDE
-.vscode/
-.idea/
+# Copy folders — فقط فایلهای سورس، بدون dist/node_modules/venv
+frontend - Copy/node_modules/
+frontend - Copy/dist/
+backend - Copy/venv/
+backend - Copy/__pycache__/
+backend - Copy/*/__pycache__/
+backend - Copy/*/*/__pycache__/
+backend - Copy/db.sqlite3
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Build
-build/
-coverage/
-# Python Virtual Environment
-venv/
-.venv/
-
-# Django
-__pycache__/
-*.py[cod]
-*.sqlite3
-
-# Environment
-.env
+# Backups
+backups/

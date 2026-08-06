@@ -1,4 +1,6 @@
-const BASE_URL = 'http://localhost:8000/api/v1';
+// در حالت داکر، nginx درخواست‌ها را به بکاند پروکسی می‌کند (همان origin)
+// در توسعه محلی، از متغیر VITE_API_URL یا localhost استفاده می‌شود
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
 function getCookie(name) {
   const value = `; ${document.cookie}`;
