@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "corsheaders",
     "rest_framework",
     "drf_spectacular",
     'django.contrib.admin',
@@ -50,6 +51,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -179,3 +181,10 @@ SPECTACULAR_SETTINGS = {
         "displayRequestDuration": True,
     },
 }
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:4173",   
+]
+CORS_ALLOW_CREDENTIALS = True  
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:4173",
+]    

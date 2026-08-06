@@ -1,0 +1,53 @@
+/* ============================================
+   typography.css
+   ============================================ */
+
+/* --- Font Faces (فقط وزن‌های مورد نیاز، نه همه — برای پرفورمنس) --- */
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* --- تخصیص فونت بر اساس زبان --- */
+:root {
+  font-family: var(--font-primary);
+}
+
+:lang(en) {
+  font-family: "Inter", var(--font-primary);
+}
+
+/* --- Base Typography --- */
+body {
+  font-family: var(--font-primary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--color-text-primary);
+  font-weight: var(--fw-regular);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--fs-4xl); }
+h2 { font-size: var(--fs-3xl); }
+h3 { font-size: var(--fs-2xl); }
+h4 { font-size: var(--fs-xl); }
+h5 { font-size: var(--fs-lg); }
+h6 { font-size: var(--fs-base); }
+
+p {
+  color: var(--color-text-secondary);
+}
+
+small {
+  font-size: var(--fs-sm);
+}

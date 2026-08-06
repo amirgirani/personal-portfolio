@@ -1,0 +1,25 @@
+/* css/style.css */
+
+/* 1. پایه */
+@import './base/reset.css';
+@import './base/variables.css';
+@import './base/typography.css';
+@import './base/globals.css';
+
+/* 2. Layout */
+@import './layout/container.css';
+
+/* 3. Components */
+@import './components/button.css';
+@import './components/input.css';
+@import './components/form.css';
+@import './components/card.css';
+
+/* 4. Sections */
+@import './sections/header.css';
+@import './sections/main.css';
+@import './sections/footer.css';
+@import './components/modal.css';
+
+/* 5. Pages */
+@import './pages/auth.css';

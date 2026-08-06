@@ -39,7 +39,7 @@ class UserManager(BaseUserManager):
         password,
         **extra_fields,
     ):
-        extra_fields.setdefault("role", User.Role.CLIENT)
+
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)

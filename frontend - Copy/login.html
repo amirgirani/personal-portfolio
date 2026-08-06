@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود | امیر گرانی</title>
+  <meta name="description" content="ورود به حساب کاربری امیر گرانی" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+
+<body class="auth-page">
+
+  <div class="cursor" data-js="cursor"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="/" class="nav__logo">امیر گرانی</a>
+      <div class="nav__auth" data-js="nav-auth">
+        <a href="/login" class="btn btn--primary btn--sm">ورود</a>
+        <a href="/signup" class="btn btn--ghost btn--sm">ثبت‌نام</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <div class="auth-card__head">
+        <span class="section-eyebrow">خوش برگشتید</span>
+        <h1>ورود به حساب</h1>
+        <p class="auth-card__sub">برای مدیریت پروژه‌ها و دسترسی به امکانات، وارد شوید</p>
+      </div>
+
+      <form class="auth-form" data-js="login-form" novalidate>
+        <div class="form-message" data-js="form-message" hidden></div>
+
+        <div class="form-group">
+          <label for="email">ایمیل</label>
+          <input type="email" id="email" name="email" class="input" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <div class="auth-label-row">
+            <label for="password">رمز عبور</label>
+            <a href="#" class="auth-forgot">فراموش کردید؟</a>
+          </div>
+          <div class="auth-password">
+            <input type="password" id="password" name="password" class="input" required placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="auth-password__toggle" data-js="password-toggle" aria-label="نمایش رمز عبور">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full btn--lg">ورود</button>
+
+        <p class="auth-switch">حساب ندارید؟ <a href="/signup">ثبت‌نام کنید</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/src/js/auth.js"></script>
+</body>
+
+</html>

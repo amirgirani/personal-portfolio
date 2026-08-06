@@ -12,15 +12,13 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("email","phone","first_name","last_name","password","password_confirm")
-    def  validate(self,attrs):
-        if attrs['password'] != attrs.pop("password confirm"):
+    def validate(self, attrs):
+        if attrs['password'] != attrs.pop('password_confirm'):
             raise serializers.ValidationError(
-                {
-                    "password_confirm":"passwords do not match",
-                }
-            )
+            {"password_confirm": "passwords do not match"}
+        )
         return attrs
-    def craete(self,validated_data):
+    def create(self, validated_data):
         return User.objects.create_user(**validated_data)
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()

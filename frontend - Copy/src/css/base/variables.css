@@ -1,0 +1,112 @@
+/* ============================================
+   css/base/variables.css
+   Design Tokens — Amir Gorani Portfolio
+   Style: 80% Linear / 20% Apple — Minimal, Premium, Trust
+   ============================================ */
+
+:root {
+  /* ---------- 1. COLOR — Neutral Scale (خنثی، سرد، الهام از Linear) ---------- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f2f2f3;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #c9c9cf;
+  --color-neutral-400: #9a9aa3;
+  --color-neutral-500: #6e6e78;
+  --color-neutral-600: #4d4d56;
+  --color-neutral-700: #333338;
+  --color-neutral-800: #1c1c1f;
+  --color-neutral-900: #0c0c0e; /* نزدیک به off-black، نه مشکی خالص */
+
+  /* ---------- 2. COLOR — Accent (فقط یک رنگ، فقط برای CTA/Link/Focus/Hover) ---------- */
+  --color-accent-400: #6e7cf2;
+  --color-accent-500: #4f5edb;
+  --color-accent-600: #3c47b8;
+
+  /* ---------- 3. COLOR — Semantic ---------- */
+  --color-bg: var(--color-neutral-0);
+  --color-surface: var(--color-neutral-50);
+  --color-border: var(--color-neutral-200);
+
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-on-accent: var(--color-neutral-0);
+
+  --color-action: var(--color-accent-500);
+  --color-action-hover: var(--color-accent-600);
+  --color-action-light: var(--color-accent-400);
+
+  --color-success: #2e9e5b;
+  --color-error: #d9463b;
+  --color-warning: #d9a83b;
+
+  /* ---------- 4. TYPOGRAPHY — Font Family ---------- */
+  --font-primary: "Vazirmatn", "Inter", sans-serif; /* برای heading و body هر دو */
+
+  /* ---------- 5. TYPOGRAPHY — Fluid Scale (clamp اجباری طبق برندبوک) ---------- */
+  --fs-xs:   clamp(0.75rem, 0.71rem + 0.2vw, 0.8rem);
+  --fs-sm:   clamp(0.9rem, 0.85rem + 0.22vw, 0.975rem);  /* حداقل نزدیک به 16px طبق قانون اکسسیبیلیتی */
+  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-lg:   clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --fs-xl:   clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --fs-2xl:  clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --fs-3xl:  clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  --fs-4xl:  clamp(2.75rem, 2rem + 3.2vw, 4.75rem);
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.6;   /* یکم بیشتر از استاندارد، چون Readability اولویت دومه */
+  --lh-relaxed: 1.8;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- 6. SPACING — Scale بر پایه‌ی 4px (White Space > Decoration) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+  --space-20: 10rem;   /* برای فاصله‌ی سکشن‌ها از هم، طبق فلسفه‌ی White Space */
+
+  /* ---------- 7. RADIUS — نرم در همه‌جا، بدون گوشه‌ی تیز ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* ---------- 8. SHADOW — خیلی نرم، طبیعی، بدون Blur زیاد یا Neon ---------- */
+  --shadow-sm: 0 1px 2px rgba(12, 12, 14, 0.04);
+  --shadow-md: 0 6px 16px rgba(12, 12, 14, 0.06);
+  --shadow-lg: 0 16px 40px rgba(12, 12, 14, 0.08);
+
+  /* ---------- 9. TRANSITION — نرم و سریع، نه کند و نمایشی ---------- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* ---------- 10. Z-INDEX ---------- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ---------- 11. CONTAINER ---------- */
+  --container-max: 1200px;
+  --container-padding: var(--space-5);
+}
+
+/*
+  BREAKPOINTS (مرجع ثابت — همیشه از همین ۴ عدد استفاده کن)
+  sm: 480px | md: 768px | lg: 1024px | xl: 1280px
+*/

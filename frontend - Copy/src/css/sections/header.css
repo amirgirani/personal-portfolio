@@ -1,0 +1,232 @@
+/* ---- Hero Layout: چون RTL هست، row-reverse یعنی اولین آیتم (عکس) سمت چپ بشینه ---- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: 90vh;
+  padding-block: var(--space-16);
+}
+
+.hero__image img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    min-height: auto;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .hero__image {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .hero__content h1 {
+    font-size: var(--fs-3xl);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__social {
+    justify-content: center;
+  }
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: blur(12px); /* حس Premium، طبق سبک Linear/Apple */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.nav__logo {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav__links a {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.nav__links a:hover {
+  color: var(--color-text-primary);
+}
+
+.nav__cta {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.nav__cta:hover {
+  background: var(--color-surface);
+}
+
+.nav__auth {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* دکمه همبرگر فقط در موبایل دیده شود — حالت پایه مخفی است */
+.nav__burger {
+  display: none;
+}
+
+/* موبایل: منوی همبرگری */
+@media (max-width: 768px) {
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-4);
+  }
+
+  .nav__links.is-open {
+    display: flex;
+  }
+
+  .nav__links a {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-base);
+  }
+
+  .nav__links a:hover {
+    background: var(--color-surface);
+  }
+
+  /* دکمه همبرگر */
+  .nav__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .nav__burger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background: var(--color-text-primary);
+    transition: transform var(--duration-fast) var(--ease-standard),
+                opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .nav__burger.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav__burger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav__burger.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+.hero__social {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.hero__image {
+  position: relative;
+}
+
+.hero__image-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at center,
+    var(--color-action-light) 0%,
+    transparent 65%
+  );
+  opacity: 0.25;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero__image img {
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  transition: all var(--duration-base) var(--ease-standard);
+}
+
+.social-btn svg {
+  flex-shrink: 0;
+}
+
+.social-btn:hover {
+  color: var(--color-text-on-accent);
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  transform: translateY(-2px);
+}

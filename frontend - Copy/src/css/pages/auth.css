@@ -1,0 +1,329 @@
+/* ============================================
+   pages/auth.css — صفحات ورود و ثبت‌نام
+   ============================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-5);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-8);
+}
+
+.auth-card__head {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.auth-card__head h1 {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+
+.auth-card__sub {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+/* --- فرم --- */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.auth-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.auth-forgot {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-action);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.auth-forgot:hover {
+  color: var(--color-action-hover);
+}
+
+/* --- رمز عبور با دکمه نمایش --- */
+.auth-password {
+  position: relative;
+}
+
+.auth-password .input {
+  padding-inline-end: var(--space-10);
+}
+
+.auth-password__toggle {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-3);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard);
+}
+
+.auth-password__toggle:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.auth-password__toggle.is-visible {
+  color: var(--color-action);
+}
+
+/* --- نکته و اختیاری --- */
+.auth-optional {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.auth-hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* --- لینک جابه‌جایی لاگین/ثبت‌نام --- */
+.auth-switch {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.auth-switch a {
+  color: var(--color-action);
+  font-weight: var(--fw-semibold);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.auth-switch a:hover {
+  color: var(--color-action-hover);
+}
+
+/* --- ریسپانسیو --- */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: var(--space-6);
+  }
+
+  .auth-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* دراپ‌داون منوی کاربر در موبایل تمام‌عرض نمی‌شود و از لبه بیرون نمی‌زند */
+  .user-menu__dropdown {
+    position: fixed;
+    inset-inline: var(--space-4);
+    top: auto;
+    bottom: var(--space-4);
+    min-width: 0;
+    width: auto;
+  }
+
+  /* نام کاربر در موبایل کوچک‌تر */
+  .user-menu__name {
+    max-width: 80px;
+  }
+}
+
+/* ============================================
+   User Menu — منوی حساب کاربری
+   ============================================ */
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.user-menu__trigger:hover,
+.user-menu.is-open .user-menu__trigger {
+  border-color: color-mix(in srgb, var(--color-action) 40%, var(--color-border));
+  box-shadow: var(--shadow-sm);
+}
+
+.user-menu__avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-action), var(--color-action-light));
+  color: var(--color-neutral-0);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.user-menu__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu__chevron {
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.user-menu.is-open .user-menu__chevron {
+  transform: rotate(180deg);
+}
+
+/* --- دراپ‌داون --- */
+.user-menu__dropdown {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  min-width: 240px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4);
+  /* پل هاور نامرئی: فاصله‌ی بین دکمه و منو را می‌پوشاند */
+  padding-top: var(--space-4);
+  margin-top: var(--space-2);
+  /* با ::before یک ناحیه‌ی شفاف برای عبور موس ساخته می‌شود */
+  z-index: var(--z-dropdown);
+  animation: user-menu-pop 0.18s var(--ease-out);
+}
+
+/* ناحیه‌ی شفاف بین دکمه و دراپ‌داون — موس بدون قطع هاور عبور می‌کند */
+.user-menu__dropdown::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  inset-inline: 0;
+  height: var(--space-2);
+}
+
+@keyframes user-menu-pop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-menu__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.user-menu__avatar--lg {
+  width: 44px;
+  height: 44px;
+  font-size: var(--fs-lg);
+}
+
+.user-menu__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.user-menu__identity strong {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu__identity small {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: start;
+}
+
+.user-menu__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin-block: var(--space-2);
+}
+
+.user-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-error);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.user-menu__item:hover {
+  background: color-mix(in srgb, var(--color-error) 8%, transparent);
+}
+
+.user-menu__item--logout {
+  color: var(--color-error);
+}
+
+.user-menu__item--logout:hover {
+  background: color-mix(in srgb, var(--color-error) 8%, transparent);
+}

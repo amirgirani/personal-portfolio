@@ -1,0 +1,77 @@
+/* مخفی کردن کرسر پیش‌فرض، فقط روی دیوایس‌هایی که ماوس دارن */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================
+   کرسر سفارشی — دو لایه: نقطه + حلقه
+   ============================================ */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  mix-blend-mode: difference; /* روی هر پس‌زمینه‌ای خوانا می‌مونه */
+  will-change: transform;
+}
+
+.cursor__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-0);
+  transition: width var(--duration-fast) var(--ease-standard),
+              height var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+}
+
+.cursor__ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid color-mix(in srgb, var(--color-neutral-0) 60%, transparent);
+  transition: width var(--duration-base) var(--ease-standard),
+              height var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard),
+              opacity var(--duration-base) var(--ease-standard);
+}
+
+/* روی المان‌های تعاملی: حلقه بزرگ‌تر و پررنگ‌تر */
+.cursor--hover .cursor__ring {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-neutral-0);
+  border-width: 2px;
+}
+
+.cursor--hover .cursor__dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* روی متن: حلقه کوچک و نقطه مخفی */
+.cursor--text .cursor__ring {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+}
+
+.cursor--text .cursor__dot {
+  opacity: 0;
+}
+
+/* خروج از پنجره */
+.cursor--hidden {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none; }
+}

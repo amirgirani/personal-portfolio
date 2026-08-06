@@ -1,0 +1,33 @@
+.input,
+.textarea {
+  width: 100%;
+  height: 52px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md); /* طبق برندبوک: radius زیاد برای input */
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: var(--fs-base);
+  color: var(--color-text-primary);
+  transition: border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.textarea {
+  height: auto;
+  min-height: 140px;
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* --- Focus واضح: الزام اکسسیبیلیتی برندبوک --- */
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action) 20%, transparent);
+}

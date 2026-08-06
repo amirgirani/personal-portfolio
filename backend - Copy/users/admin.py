@@ -98,7 +98,7 @@ class CustomUserAdmin(UserAdmin):
         if obj and obj.is_superuser:
             readonly.extend(
                 [
-                    "role",
+                    
                     "is_staff",
                     "is_superuser",
                 ]

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امیر گرانی | Frontend Developer & UI Engineer</title>
+  <meta name="description"
+    content="امیر گرانی — توسعه‌دهنده فرانت‌اند و UI Engineer، طراحی و توسعه تجربه‌های وب سریع، مینیمال و باکیفیت." />
+  <link rel="canonical" href="https://amirgorani.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="امیر گرانی | Frontend Developer & UI Engineer" />
+  <meta property="og:description" content="توسعه تجربه‌های وب سریع، مینیمال و باکیفیت." />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:locale" content="fa_IR" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+
+<body>
+
+  <div class="cursor" data-js="cursor"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="/" class="nav__logo">امیر گورانی</a>
+      <ul class="nav__links">
+        <li><a href="#services">خدمات</a></li>
+        <li><a href="#projects">نمونه‌کارها</a></li>
+        <li><a href="#about">درباره من</a></li>
+        <li><a href="/blog">بلاگ</a></li>
+        <li><a href="#contact">تماس</a></li>
+      </ul>
+      <div class="nav__auth" data-js="nav-auth">
+        <a href="/login" class="btn btn--ghost btn--sm">ورود</a>
+        <a href="/signup" class="btn btn--primary btn--sm">ثبت‌نام</a>
+      </div>
+      <button class="nav__burger" type="button" aria-label="منو" aria-expanded="false" data-js="nav-burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. HERO — «تو کی هستی؟» ============ -->
+    <section class="hero container" id="hero">
+      <div class="hero__decor" data-js="decor" aria-hidden="true">
+        <span class="hero__decor-shape hero__decor-shape--1"></span>
+        <span class="hero__decor-shape hero__decor-shape--2"></span>
+      </div>
+      <div class="hero__image">
+        <div class="hero__image-glow" data-js="image-glow" aria-hidden="true"></div>
+        <img src="./public/Gemini_Generated_Image_l3rj62l3rj62l3rj.png" alt="امیر گرانی" />
+      </div>
+      <div class="hero__content">
+        <h1>امیر گورانی — Frontend Developer</h1>
+        <p class="hero__desc">
+          ساخت تجربه‌های وب سریع، مینیمال و باکیفیت که علاوه بر زیبایی، نرخ تبدیل بالایی دارند.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">شروع همکاری</a>
+          <a href="#services" class="btn btn--ghost">مشاهده خدمات</a>
+        </div>
+        <div class="hero__social">
+          <a href="#" class="social-btn" aria-label="گیت‌هاب">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.016-2.04-3.338.725-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.42-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.624-5.48 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="#" class="social-btn" aria-label="لینکدین">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. TRUST — «می‌شود اعتماد کرد؟» ============ -->
+   <section class="trust container" id="trust">
+  <ul class="trust__stats">
+    <li class="trust__stat">
+  <span class="trust__number" data-js="counter" data-target="5" data-suffix="+">۰</span>
+  <span class="trust__label">سال تجربه</span>
+</li>
+<li class="trust__stat">
+  <span class="trust__number" data-js="counter" data-target="100" data-suffix="+">۰</span>
+  <span class="trust__label">پروژه موفق</span>
+</li>
+<li class="trust__stat">
+  <span class="trust__number" data-js="counter" data-target="100" data-suffix="٪">۰</span>
+  <span class="trust__label">تعهد به کیفیت</span>
+</li>
+  </ul>
+</section>
+    <!-- ============ 3. ABOUT — «چرا تو؟» (به بالا منتقل شد) ============ -->
+    <section class="about container" id="about">
+      <div class="about__inner">
+        <div class="about__content">
+          <span class="section-eyebrow">درباره من</span>
+          <h2>توسعه‌دهنده‌ای که فقط کد نمی‌نویسد؛ <span class="text-accent">تجربه</span> طراحی می‌کند</h2>
+          <p class="about__lead">
+            سلام! من امیر گرانی هستم — توسعه‌دهنده فرانت‌اند و UI Engineer با ۵+ سال تجربه در ساخت
+            محصولات وب. تمرکز من روی ساختن تجربه‌هایی است که هم برای کاربر لذت‌بخش باشد و هم برای
+            کسب‌وکار نتیجه واقعی بیاورد.
+          </p>
+          <p class="about__body">
+            به طراحی جزئیات، تایپوگرافی و انیمیشن‌های روان اعتقاد دارم. برای من، یک وب‌سایت خوب فقط
+            زیبا نیست؛ سریع، در دسترس و قابل اعتماد هم هست. در این سال‌ها با تیم‌ها و کسب‌وکارهای
+            مختلفی کار کرده‌ام تا ایده‌هایشان را به محصولی واقعی تبدیل کنم.
+          </p>
+          <div class="about__quote">
+            <span class="about__quote-mark">"</span>
+            <p>«طراحی خوب، طراحی‌ای است که دیده نشود؛ کاربر فقط نتیجه‌اش را حس می‌کند.»</p>
+          </div>
+          <div class="about__highlights">
+            <div class="about__highlight">
+              <div>
+                <h4>طراحی‌محور</h4>
+                <p>وسواس در جزئیات، دقت در تایپوگرافی و انیمیشن‌های روان تا تجربه‌ای به‌یادماندنی</p>
+              </div>
+            </div>
+            <div class="about__highlight">
+              <div>
+                <h4>عملگرا</h4>
+                <p>تمرکز بر نتیجه، اندازه‌گیری عملکرد و بهینه‌سازی تا نرخ تبدیل واقعی</p>
+              </div>
+            </div>
+            <div class="about__highlight">
+              <div>
+                <h4>همکار</h4>
+                <p>شفاف در ارتباط، منظم در روند کار و متعهد تا تحویل نهایی پروژه</p>
+              </div>
+            </div>
+          </div>
+          <div class="about__actions">
+            <a href="#contact" class="btn btn--primary">بیایید با هم کار کنیم</a>
+            <a href="#" class="about__action" aria-label="گیت‌هاب">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.016-2.04-3.338.725-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.42-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.624-5.48 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#" class="about__action" aria-label="لینکدین">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="#" class="about__action" aria-label="تلگرام">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Telegram</span>
+            </a>
+            <a href="#" class="about__action" aria-label="دانلود رزومه">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>رزومه</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICES — «چه کاری انجام می‌دهی؟» ============ -->
+    <section class="services container" id="services">
+      <div class="section-head">
+        <span class="section-eyebrow">خدمات</span>
+        <h2>چه کاری برایتان انجام می‌دهم؟</h2>
+        <p class="section-sub">از ایده تا اجرا — خدماتی که محصول شما را به سطح بعدی می‌برد</p>
+      </div>
+      <div class="services__grid" data-js="services-list"></div>
+    </section>
+
+    <!-- ============ 5. PROJECTS — «نمونه‌کارها» (با مودال) ============ -->
+    <section class="projects container" id="projects">
+      <div class="section-head">
+        <span class="section-eyebrow">نمونه‌کارها</span>
+        <h2>پروژه‌هایی که به آنها افتخار می‌کنم</h2>
+        <p class="section-sub">روی هر پروژه کلیک کنید تا جزئیات و لینک‌های آن را ببینید</p>
+      </div>
+      <div class="projects__grid" data-js="projects-list"></div>
+    </section>
+
+    <!-- ============ 5. PROCESS — «اگه همکاری کنیم چی میشه؟» (تایم‌لاین) ============ -->
+    <section class="process container" id="process">
+      <div class="section-head">
+        <span class="section-eyebrow">روند همکاری</span>
+        <h2>چطور با هم کار می‌کنیم؟</h2>
+        <p class="section-sub">یک مسیر شفاف و مشخص از اولین جلسه تا تحویل و پشتیبانی</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline__line" aria-hidden="true">
+          <span class="timeline__line-fill" data-js="timeline-fill"></span>
+        </div>
+        <ol class="timeline__steps">
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۱</div>
+            <div class="timeline__content">
+              <h3>جلسه نیازسنجی</h3>
+              <p>شناخت اهداف، مخاطب و انتظارات شما از پروژه در یک گفتگوی آزاد.</p>
+              <span class="timeline__tag">مشاوره رایگان</span>
+            </div>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۲</div>
+            <div class="timeline__content">
+              <h3>طراحی ساختار</h3>
+              <p>وایرفریم و طراحی رابط کاربری با تمرکز بر تجربه کاربری و سادگی.</p>
+              <span class="timeline__tag">UX / UI</span>
+            </div>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۳</div>
+            <div class="timeline__content">
+              <h3>توسعه</h3>
+              <p>کدنویسی تمیز، ماژولار و با استانداردهای روز دنیا.</p>
+              <span class="timeline__tag">کدنویسی</span>
+            </div>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۴</div>
+            <div class="timeline__content">
+              <h3>تست و بهینه‌سازی</h3>
+              <p>بررسی عملکرد، ریسپانسیو بودن و سرعت در دستگاه‌های مختلف.</p>
+              <span class="timeline__tag">کیفیت</span>
+            </div>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۵</div>
+            <div class="timeline__content">
+              <h3>تحویل</h3>
+              <p>انتقال پروژه به همراه مستندات کامل و آموزش استفاده.</p>
+              <span class="timeline__tag">تحویل</span>
+            </div>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__num">۰۶</div>
+            <div class="timeline__content">
+              <h3>پشتیبانی</h3>
+              <p>همراهی و رفع مشکلات بعد از تحویل پروژه — همیشه در دسترس.</p>
+              <span class="timeline__tag">پشتیبانی</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 7. SKILLS — زیرنویس متحرک ============ -->
+    <section class="skills container" id="skills">
+      <div class="section-head">
+        <span class="section-eyebrow">مهارت‌ها</span>
+        <h2>تکنولوژی‌هایی که با آنها کار می‌کنم</h2>
+        <p class="section-sub">ابزارهایی که هر روز با آنها محصول می‌سازم</p>
+      </div>
+      <div class="skills__marquee" data-js="skills-marquee">
+        <div class="skills__marquee-track" data-js="skills-track">
+          <div class="skills__marquee-group">
+            <span class="skill-chip"><span class="skill-chip__dot"></span>HTML</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>CSS</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>JavaScript</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>GSAP</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>Django</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>REST API</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>Git</span>
+          </div>
+          <div class="skills__marquee-group" aria-hidden="true">
+            <span class="skill-chip"><span class="skill-chip__dot"></span>HTML</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>CSS</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>JavaScript</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>GSAP</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>Django</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>REST API</span>
+            <span class="skill-chip"><span class="skill-chip__dot"></span>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. TESTIMONIALS (Placeholder تا مشتری واقعی) ============ -->
+    <section class="testimonials container" id="testimonials" style="display: none;">
+      <h2>نظرات همکاران</h2>
+      <div class="testimonials__grid" data-js="testimonials-list">
+        <!-- فعلاً خالی یا placeholder؛ بعد از اولین مشتری واقعی پر میشه -->
+      </div>
+    </section>
+
+    <!-- ============ 9. FAQ ============ -->
+    <section class="faq container" id="faq">
+      <div class="section-head">
+        <span class="section-eyebrow">سوالات متداول</span>
+        <h2>پاسخ سوالات شما</h2>
+        <p class="section-sub">هر سوال دیگری داشتید، در بخش تماس بپرسید — خوشحال میشوم جواب دهم</p>
+      </div>
+      <div class="faq__list" data-js="faq-list">
+        <div class="faq__item">
+          <button class="faq__question" data-js="faq-toggle" aria-expanded="false">
+            <span class="faq__question-text">هزینه پروژه چطور محاسبه می‌شود؟</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+            </span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              <p>هزینه بر اساس پیچیدگی، حجم و زمان‌بندی پروژه تعیین می‌شود. بعد از جلسه نیازسنجی، یک پیش‌فاکتور شفاف و دقیق دریافت می‌کنید — بدون هزینه پنهان.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question" data-js="faq-toggle" aria-expanded="false">
+            <span class="faq__question-text">مدت زمان انجام پروژه چقدر است؟</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+            </span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              <p>بسته به نوع پروژه معمولاً بین ۲ تا ۸ هفته زمان نیاز است. در همان ابتدا یک زمان‌بندی دقیق به شما اعلام می‌شود و در طول مسیر به آن پایبند می‌مانیم.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question" data-js="faq-toggle" aria-expanded="false">
+            <span class="faq__question-text">آیا بعد از تحویل پروژه پشتیبانی دارید؟</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+            </span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              <p>بله! بعد از تحویل، یک دوره پشتیبانی رایگان دارید. برای رفع باگ‌ها و تغییرات کوچک همیشه در دسترس هستم و قرارداد پشتیبانی بلندمدت هم قابل تنظیم است.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question" data-js="faq-toggle" aria-expanded="false">
+            <span class="faq__question-text">آیا طراحی UI را هم انجام می‌دهید؟</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+            </span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              <p>بله، طراحی و توسعه هر دو بخشی از خدمات من است. اگر طرح آماده داشته باشید، آن را پیاده‌سازی می‌کنم؛ اگر هم نداشته باشید، طراحی را از صفر شروع می‌کنیم.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. LATEST BLOG ============ -->
+    <section class="blog-preview container" id="blog">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="section-eyebrow">بلاگ</span>
+          <h2>آخرین مقالات</h2>
+        </div>
+        <a href="/blog" class="btn btn--ghost btn--sm">مشاهده همه مقالات ←</a>
+      </div>
+      <div class="blog-preview__grid" data-js="blog-list"></div>
+    </section>
+
+    <!-- ============ 11. CTA ============ -->
+    <section class="cta container" id="cta">
+      <div class="cta__card">
+        <span class="section-eyebrow section-eyebrow--light">شروع همکاری</span>
+        <h2>آماده‌ای پروژه بعدی‌ات را با هم بسازیم؟</h2>
+        <p class="cta__text">همین حالا پیام بده — در کمتر از ۲۴ ساعت پاسخ می‌دهم.</p>
+        <a href="#contact" class="btn btn--light btn--lg">شروع همکاری</a>
+      </div>
+    </section>
+
+    <!-- ============ 12. CONTACT ============ -->
+    <section class="contact container" id="contact">
+      <div class="section-head">
+        <span class="section-eyebrow">تماس</span>
+        <h2>در تماس باشیم</h2>
+        <p class="section-sub">سوالی دارید یا پروژه‌ای در ذهن‌تان است؟ فرم زیر را پر کنید.</p>
+      </div>
+      <form class="contact__form" data-js="contact-form">
+        <div class="contact__form-grid">
+          <div class="form-group">
+            <label for="full_name">نام و نام‌خانوادگی</label>
+            <input type="text" id="full_name" name="full_name" class="input" required placeholder="مثلاً: علی احمدی" />
+          </div>
+          <div class="form-group">
+            <label for="email">ایمیل</label>
+            <input type="email" id="email" name="email" class="input" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="contact__form-grid">
+          <div class="form-group">
+            <label for="phone">شماره تماس</label>
+            <input type="tel" id="phone" name="phone" class="input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+          </div>
+          <div class="form-group">
+            <label for="telegram_username">آیدی تلگرام (اختیاری)</label>
+            <input type="text" id="telegram_username" name="telegram_username" class="input" placeholder="@username" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">موضوع</label>
+          <input type="text" id="subject" name="subject" class="input" required placeholder="موضوع پروژه یا پیام شما" />
+        </div>
+        <div class="form-group">
+          <label for="message">پیام</label>
+          <textarea id="message" name="message" class="textarea" rows="5" required placeholder="توضیح مختصری درباره پروژه..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">ارسال پیام</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============ 13. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="/" class="nav__logo">امیر گرانی</a>
+          <p class="footer__tagline">توسعه‌دهنده فرانت‌اند و UI Engineer — ساخت تجربه‌های وب سریع، مینیمال و باکیفیت.</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">دسترسی سریع</h4>
+          <ul class="footer__nav">
+            <li><a href="#services">خدمات</a></li>
+            <li><a href="#projects">نمونه‌کارها</a></li>
+            <li><a href="#about">درباره من</a></li>
+            <li><a href="/blog">بلاگ</a></li>
+            <li><a href="#contact">تماس</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__title">راه‌های ارتباطی</h4>
+          <ul class="footer__nav">
+            <li><a href="mailto:info@amirgorani.com">info@amirgorani.com</a></li>
+            <li><a href="#" aria-label="گیت‌هاب">GitHub</a></li>
+            <li><a href="#" aria-label="لینکدین">LinkedIn</a></li>
+            <li><a href="#" aria-label="تلگرام">Telegram</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--cta">
+          <h4 class="footer__title">یک پروژه در ذهن دارید؟</h4>
+          <p class="footer__cta-text">بیایید در موردش گفتگو کنیم.</p>
+          <a href="#contact" class="btn btn--primary btn--sm">شروع گفتگو</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-js="year"></span> امیر گرانی. تمام حقوق محفوظ است.</p>
+        <p class="footer__made-with">طراحی و توسعه با ❤️ توسط امیر گرانی</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" data-js="service-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-js="modal-close"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true">
+    <button class="modal__close" data-js="modal-close" aria-label="بستن">✕</button>
+    <div class="modal__body" data-js="modal-content">
+      <!-- محتوا با JS پر میشه -->
+    </div>
+  </div>
+</div>
+
+  <div class="modal" data-js="project-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-js="project-modal-close"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true">
+    <button class="modal__close" data-js="project-modal-close" aria-label="بستن">✕</button>
+    <div class="modal__body" data-js="project-modal-content">
+      <!-- محتوا با JS پر میشه -->
+    </div>
+  </div>
+</div>
+
+</body>
+
+</html>
