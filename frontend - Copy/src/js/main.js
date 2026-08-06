@@ -12,14 +12,14 @@ import {
   initSocialBounce,
   initSubmitLoading,
   initImageZoom,
+  initCardTilt,
+  initSpotlight,
+  initFancyButtons,
 } from './micro-interactions.js';
 
 function init() {
   initCursor();
   initDecorMotion();
-  renderProjects();
-  renderServices();
-  renderBlogPosts();
   initContactForm();
   initFaqAccordion();
   initImageGlow();
@@ -30,14 +30,18 @@ function init() {
   initSkillsMarquee();
   initUserMenu();
   initMobileNav();
-  // میکرو اینتراکشن‌ها
+  // میکرو اینتراکشن‌ها (قبل از رندر کارت‌ها)
   initRipple();
   initFormShake();
   initScrollSpy();
   initFaqArrows();
   initSocialBounce();
   initSubmitLoading();
-  initImageZoom();
+  initFancyButtons();
+  // رندر کارت‌ها (async) — بعد از آن، اینتراکشن‌های وابسته به کارت
+  renderProjects();
+  renderServices();
+  renderBlogPosts();
   const yearEl = document.querySelector('[data-js="year"]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
@@ -107,6 +111,10 @@ async function renderProjects() {
     container.innerHTML = `<p class="form-message form-message--error">خطا در بارگذاری پروژه‌ها.</p>`;
     console.error(err);
   }
+  // بعد از رندر کارت‌ها، اینتراکشن‌های وابسته به کارت را فعال کن
+  initImageZoom();
+  initCardTilt();
+  initSpotlight();
 }
 
 // ============================================
@@ -233,6 +241,10 @@ async function renderServices() {
     container.innerHTML = `<p class="form-message form-message--error">خطا در بارگذاری خدمات.</p>`;
     console.error(err);
   }
+  // بعد از رندر کارت‌های سرویس، اینتراکشن‌های وابسته را فعال کن
+  initImageZoom();
+  initCardTilt();
+  initSpotlight();
 }
 
 // ============================================

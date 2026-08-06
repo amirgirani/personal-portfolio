@@ -136,3 +136,81 @@ form.is-shaking {
     transition: none !important;
   }
 }
+
+/* --- 8) Tilt سه‌بعدی کارت‌ها --- */
+.service-card,
+.project-card,
+.blog-card {
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+  will-change: transform;
+}
+
+/* --- 9) درخشش دنبال‌کننده موس (Spotlight) --- */
+.has-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.has-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-action) 10%, transparent),
+    transparent 70%
+  );
+}
+
+.has-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* --- 10) دکمه‌های فانتزی — برچسب متحرک --- */
+.btn.is-fancy {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.is-fancy::after {
+  content: attr(data-hover);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+  transform: translateY(100%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn.is-fancy:hover::after {
+  transform: translateY(0);
+}
+
+.btn.is-fancy:hover > * {
+  transform: translateY(-100%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn.is-fancy > * {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* --- احترام به کاهش حرکت کاربر (تکمیل) --- */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .project-card,
+  .blog-card,
+  .has-spotlight::before,
+  .btn.is-fancy::after,
+  .btn.is-fancy > * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

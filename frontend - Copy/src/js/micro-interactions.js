@@ -63,13 +63,14 @@ export function initCounters() {
   if (!counters.length) return;
 
   const animate = (el) => {
-    const target = parseInt(el.dataset.count || el.textContent.replace(/[^\d]/g, ''), 10) || 0;
+    const target = parseInt(el.dataset.target || el.dataset.count || el.textContent.replace(/[^\d]/g, ''), 10) || 0;
+    const suffix = el.dataset.suffix || '';
     const duration = 1200;
     const start = performance.now();
     const step = (now) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      el.textContent = Math.round(eased * target).toLocaleString('fa-IR');
+      el.textContent = Math.round(eased * target).toLocaleString('fa-IR') + suffix;
       if (progress < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -132,5 +133,49 @@ export function initImageZoom() {
   document.querySelectorAll('.project-card__media img, .blog-card img').forEach((img) => {
     img.addEventListener('mouseenter', () => img.classList.add('is-zoomed'));
     img.addEventListener('mouseleave', () => img.classList.remove('is-zoomed'));
+  });
+}
+
+// 9) Tilt سه‌بعدی کارت‌ها — چرخش ظریف با موس
+export function initCardTilt() {
+  const cards = document.querySelectorAll('.service-card, .project-card, .blog-card');
+  if (!cards.length) return;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (isTouch) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+// 10) درخشش دنبال‌کننده موس (Spotlight) روی کارت‌ها
+export function initSpotlight() {
+  const cards = document.querySelectorAll('.service-card, .project-card, .blog-card, .about__highlight');
+  if (!cards.length) return;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (isTouch) return;
+
+  cards.forEach((card) => {
+    card.classList.add('has-spotlight');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+// 11) دکمه‌های با متن متحرک — دو خط متن جابجا می‌شوند
+export function initFancyButtons() {
+  document.querySelectorAll('[data-js="fancy-btn"]').forEach((btn) => {
+    btn.classList.add('is-fancy');
   });
 }
