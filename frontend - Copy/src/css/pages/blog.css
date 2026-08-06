@@ -242,8 +242,8 @@
 
 .blog-page__search-input {
   width: 100%;
-  /* padding راست (شروع در RTL) بیشتر — تا متن به آیکون نچسبد */
-  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-11);
+  /* ارتفاع بیشتر — پدینگ عمودی افزایش یافته */
+  padding: var(--space-4) var(--space-6);
   border: 1px solid var(--color-neutral-300);
   border-radius: var(--radius-full);
   background: var(--color-bg);
@@ -290,17 +290,6 @@
     0 4px 20px color-mix(in srgb, var(--color-action) 12%, transparent),
     inset 0 1px 3px color-mix(in srgb, var(--color-neutral-900) 6%, transparent),
     0 0 0 3px color-mix(in srgb, var(--color-action) 15%, transparent);
-}
-
-.blog-page__search-icon {
-  position: absolute;
-  inset-inline-start: var(--space-4);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-text-secondary);
-  pointer-events: none;
-  /* فاصله بصری آیکون از متن */
-  margin-inline-end: var(--space-1);
 }
 
 /* --- دسته‌بندی‌ها --- */
