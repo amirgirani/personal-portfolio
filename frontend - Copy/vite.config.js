@@ -12,6 +12,7 @@ export default defineConfig({
         signup: resolve(__dirname, 'signup.html'),
         blog: resolve(__dirname, 'blog.html'),
         'blog-post': resolve(__dirname, 'blog-post.html'),
+        contact: resolve(__dirname, 'contact.html'),
       },
     },
   },
