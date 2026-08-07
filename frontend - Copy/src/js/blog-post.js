@@ -34,9 +34,26 @@ function init() {
   initMobileNav();
   initRipple();
   initLenis();
+  initReadingProgress();
   loadPost();
   const yearEl = document.querySelector('[data-js="year"]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+// نوار پیشرفت خواندن
+function initReadingProgress() {
+  const bar = document.querySelector('[data-js="reading-progress"] span');
+  if (!bar) return;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = `${pct}%`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('lenis-scroll', update);
+  window.addEventListener('resize', update);
+  update();
 }
 
 async function loadPost() {
@@ -70,12 +87,17 @@ async function loadPost() {
           </nav>
           <span class="section-eyebrow">${post.category ? `<a href="/blog?category=${encodeURIComponent(post.category.slug)}" class="post-page__category-link">${escapeHtml(post.category.title)}</a>` : 'بلاگ'}</span>
           <h1 class="post-page__title" itemprop="headline">${escapeHtml(post.title)}</h1>
-          <p class="post-page__excerpt" itemprop="description">${escapeHtml(post.excerpt)}</p>
           <div class="post-page__meta">
             <time datetime="${post.published_at || ''}" itemprop="datePublished" class="post-page__date">
               ${formatDate(post.published_at)}
             </time>
+            ${post.updated_at && post.updated_at !== post.published_at ? `
+              <span class="post-page__meta-dot" aria-hidden="true">•</span>
+              <span class="post-page__updated" title="آخرین به‌روزرسانی">به‌روزرسانی: ${formatDate(post.updated_at)}</span>
+            ` : ''}
             ${post.category ? `<span class="post-page__meta-dot" aria-hidden="true">•</span><a href="/blog?category=${encodeURIComponent(post.category.slug)}" class="post-page__meta-category">${escapeHtml(post.category.title)}</a>` : ''}
+            <span class="post-page__meta-dot" aria-hidden="true">•</span>
+            <span class="post-page__reading-time">زمان مطالعه: ${readingTime(post.content)} دقیقه</span>
           </div>
         </header>
 
@@ -86,6 +108,13 @@ async function loadPost() {
           </figure>
         ` : ''}
 
+        ${post.excerpt ? `
+          <div class="post-page__tldr" aria-label="خلاصه مقاله">
+            <span class="post-page__tldr-label">خلاصه سریع</span>
+            <p class="post-page__tldr-text">${escapeHtml(post.excerpt)}</p>
+          </div>
+        ` : ''}
+
         <div class="post-page__content" itemprop="articleBody">
           ${renderContent(post.content)}
         </div>
@@ -94,6 +123,15 @@ async function loadPost() {
           <span class="post-page__tag">${post.category ? escapeHtml(post.category.title) : 'بلاگ'}</span>
           <span class="post-page__tag">فرانت‌اند</span>
           <span class="post-page__tag">طراحی وب</span>
+        </div>
+
+        <div class="post-page__author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <span class="post-page__author-avatar" aria-hidden="true">ا</span>
+          <div class="post-page__author-body">
+            <span class="post-page__author-role">نویسنده</span>
+            <strong class="post-page__author-name" itemprop="name">امیر گرانی</strong>
+            <p class="post-page__author-bio">توسعه‌دهنده فرانت‌اند و UI Engineer — درباره طراحی وب، تجربه کاربری و تکنولوژی‌های مدرن می‌نویسم.</p>
+          </div>
         </div>
 
         <footer class="post-page__footer">
@@ -152,6 +190,13 @@ function formatDate(iso) {
   }
 }
 
+// زمان مطالعه — بر اساس تعداد کلمات (۲۰۰ کلمه در دقیقه)
+function readingTime(content) {
+  if (!content) return 1;
+  const words = String(content).trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
 function escapeHtml(str = '') {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -199,6 +244,7 @@ function updateSeo(post) {
     dateModified: post.updated_at || post.published_at || undefined,
     wordCount: (post.content || '').split(/\s+/).filter(Boolean).length,
     articleSection: post.category ? post.category.title : undefined,
+    speakable: { "@type": "SpeakableSpecification", "cssSelector": [".post-page__tldr", ".post-page__content"] },
     author: { '@type': 'Person', name: 'امیر گرانی', url: site },
     publisher: { '@type': 'Person', name: 'امیر گرانی', url: site },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -208,6 +254,21 @@ function updateSeo(post) {
   script.type = 'application/ld+json';
   script.textContent = JSON.stringify(ld);
   document.head.appendChild(script);
+
+  // JSON-LD: BreadcrumbList
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'خانه', item: site + '/' },
+      { '@type': 'ListItem', position: 2, name: 'مقالات', item: `${site}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  };
+  const bcScript = document.createElement('script');
+  bcScript.type = 'application/ld+json';
+  bcScript.textContent = JSON.stringify(breadcrumb);
+  document.head.appendChild(bcScript);
 }
 
 function setMeta(prop, content) {

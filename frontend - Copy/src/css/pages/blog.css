@@ -489,3 +489,131 @@
     padding: var(--space-6) var(--space-4);
   }
 }
+
+/* ============================================
+   بهبودهای UX/SEO مقاله
+   ============================================ */
+
+/* --- نوار پیشرفت خواندن --- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 999;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--color-action), var(--color-action-light));
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  transition: width 0.1s linear;
+}
+
+/* --- متادیتای غنی: زمان مطالعه + به‌روزرسانی --- */
+.post-page__reading-time,
+.post-page__updated {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.post-page__meta-dot {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* --- خلاصه سریع (TL;DR) — GEO/AEO --- */
+.post-page__tldr {
+  margin-block: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background: color-mix(in srgb, var(--color-action) 6%, var(--color-surface));
+  border-inline-start: 3px solid var(--color-action);
+  border-radius: var(--radius-md);
+}
+
+.post-page__tldr-label {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-action);
+  margin-bottom: var(--space-2);
+}
+
+.post-page__tldr-text {
+  font-size: var(--fs-base);
+  color: var(--color-text-primary);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
+
+/* --- باکس نویسنده (E-E-A-T) --- */
+.post-page__author {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.post-page__author-avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-action), var(--color-action-light));
+  color: var(--color-neutral-0);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-lg);
+}
+
+.post-page__author-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.post-page__author-role {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.post-page__author-name {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+}
+
+.post-page__author-bio {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
+
+/* --- ریسپانسیو --- */
+@media (max-width: 560px) {
+  .post-page__author {
+    flex-direction: row;
+    padding: var(--space-4);
+  }
+
+  .post-page__meta {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}
