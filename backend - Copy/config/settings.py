@@ -34,7 +34,9 @@ ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
 INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
-    "drf_spectacular",
+        "rest_framework_simplejwt",
+        "rest_framework_simplejwt.token_blacklist",
+        "drf_spectacular",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -158,8 +160,9 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
-    ],
+            "rest_framework_simplejwt.authentication.JWTAuthentication",
+            "rest_framework.authentication.SessionAuthentication",
+        ],
 
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.AllowAny",
@@ -189,6 +192,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:4173",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "http://localhost:8081",
@@ -199,8 +204,32 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:4173",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "http://localhost:8081",
     "http://127.0.0.1:8081",
 ]
+# ---------- JWT (simplejwt) ----------
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": True,
+    "ALGORITHM": "HS256",
+}
+
+# ---------- Rate Limiting (DRF throttling) ----------
+REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = [
+    "rest_framework.throttling.AnonRateThrottle",
+    "rest_framework.throttling.UserRateThrottle",
+]
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
+    "anon": "100/day",     # بازدیدکنندگان ناشناس: ۱۰۰ درخواست در روز
+    "user": "1000/day",    # کاربران لاگین‌شده: ۱۰۰۰ در روز
+    "auth": "5/min",       # احراز هویت (لاگین/ریجیستر): ۵ در دقیقه — ضد brute-force
+}

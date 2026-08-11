@@ -1,18 +1,32 @@
-from django.contrib.auth import login, logout
+from django.contrib.auth import logout
 
 from rest_framework import status
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework_simplejwt.tokens import RefreshToken
 from .serializers import *
 from drf_spectacular.utils import extend_schema,OpenApiExample,OpenApiResponse
+
+
+def _tokens_for(user):
+    """ساخت access + refresh برای کاربر"""
+    refresh = RefreshToken.for_user(user)
+    return {
+        "refresh": str(refresh),
+        "access": str(refresh.access_token),
+    }
+
+
 @extend_schema(
     tags=["Authentication"],
     summary="Register a new user",
     description="""
 Create a new client account.
 
-A successful request returns the newly created user's profile.
+A successful request returns the newly created user's profile
+along with JWT access and refresh tokens.
 """,
     examples=[
         OpenApiExample(
@@ -39,6 +53,8 @@ A successful request returns the newly created user's profile.
 )
 class RegisterView(GenericAPIView):
     serializer_class = RegisterSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
 
     def post(self, request):
         serializer = self.get_serializer(data=request.data)
@@ -50,10 +66,13 @@ class RegisterView(GenericAPIView):
             {
                 "success": True,
                 "message": "Account created successfully.",
+                "tokens": _tokens_for(user),
                 "data": ProfileSerializer(user).data,
             },
             status=status.HTTP_201_CREATED,
         )
+
+
 @extend_schema(
     tags=["Authentication"],
     summary="User login",
@@ -80,20 +99,26 @@ Returns JWT access and refresh tokens.
 
 class LoginView(GenericAPIView):
     serializer_class = LoginSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
 
     def post(self, request):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        login(request, serializer.validated_data["user"])
+        user = serializer.validated_data["user"]
+        tokens = _tokens_for(user)
 
         return Response(
             {
                 "success": True,
                 "message": "Login successful.",
+                "tokens": tokens,
             },
             status=status.HTTP_200_OK,
         )
+
+
 @extend_schema(
     tags=["Authentication"],
     summary="User logout",
@@ -117,6 +142,14 @@ class LogoutView(GenericAPIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        try:
+            refresh_token = request.data.get("refresh")
+            if refresh_token:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+        except Exception:
+            pass  # توکن نامعتبر — خروج همچنان انجام میشود
+
         logout(request)
 
         return Response(
@@ -125,7 +158,38 @@ class LogoutView(GenericAPIView):
                 "message": "Logout successful.",
             },
             status=status.HTTP_200_OK,
-        )        
+        )
+
+
+@extend_schema(
+    tags=["Authentication"],
+    summary="Refresh JWT tokens",
+    description="""
+Accepts a refresh token and returns a new access token
+(and a rotated refresh token when ROTATE_REFRESH_TOKENS is on).
+""",
+    examples=[
+        OpenApiExample(
+            "Refresh Example",
+            value={
+                "refresh": "your_refresh_token"
+            },
+            request_only=True,
+        ),
+    ],
+    responses={
+        200: OpenApiResponse(description="New tokens"),
+        401: OpenApiResponse(description="Invalid or expired refresh token"),
+    },
+)
+class RefreshView(GenericAPIView):
+    def post(self, request):
+        from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+        sr = TokenRefreshSerializer(data=request.data)
+        sr.is_valid(raise_exception=True)
+        return Response(sr.validated_data, status=status.HTTP_200_OK)
+
+
 @extend_schema(
     tags=["Authentication"],
     summary="Current user profile",

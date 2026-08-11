@@ -1,4 +1,5 @@
 import { getMe, logoutUser } from './api.js';
+import { clearTokens } from './api.js';
 
 /**
  * منوی حساب کاربری:
@@ -96,6 +97,7 @@ export async function initUserMenu() {
     } catch {
       // حتی اگر logout خطا بدهد، کاربر را به صفحه اصلی می‌فرستیم
     }
+    clearTokens();   // پاک کردن access + refresh از localStorage
     window.location.href = '/';
   });
 }

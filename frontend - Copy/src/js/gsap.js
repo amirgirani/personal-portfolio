@@ -57,8 +57,8 @@ export function initCounters() {
       ease: 'power2.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 85%', // وقتی ۸۵٪ پایینِ ویوپورت به المان رسید، اجرا میشه
-        once: true,        // فقط یه بار اجرا بشه، نه هر بار اسکرول بالا/پایین
+        start: 'top 85%', 
+        once: true,  
       },
       onUpdate: () => {
         el.textContent = Math.round(counterObj.value) + suffix;

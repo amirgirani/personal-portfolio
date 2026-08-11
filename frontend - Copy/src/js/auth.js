@@ -1,4 +1,4 @@
-import { loginUser, registerUser } from './api.js';
+import { loginUser, registerUser, saveTokens } from './api.js';
 import { initCursor } from './cursor.js';
 import { initUserMenu } from './user-menu.js';
 import { initLenis } from './lenis.js';
@@ -69,8 +69,8 @@ function initLoginForm() {
     };
 
     try {
-      await loginUser(payload);
-      // موفق — رفتن به صفحه اصلی
+      const res = await loginUser(payload);
+      saveTokens(res.tokens);            // save access + refresh
       window.location.href = '/';
     } catch (err) {
       const data = err.data || {};
@@ -120,9 +120,9 @@ function initSignupForm() {
     };
 
     try {
-      await registerUser(payload);
-      // موفق — رفتن به لاگین
-      window.location.href = '/login?registered=1';
+      const res = await registerUser(payload);
+      saveTokens(res.tokens);            // ثبتنام موفق = لاگین خودکار
+      window.location.href = '/';
     } catch (err) {
       const data = err.data || {};
       // جمع کردن خطاهای فیلدها
